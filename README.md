@@ -5,14 +5,18 @@ The apps check every download against the SHA-256 below before using it.
 
 ## Stem separation: `savant-stems-4.onnx`
 
-Splits a song into vocals, drums, bass and other. Download it from the
-[`stems-v1` release](https://github.com/anatocismusglobal/savant-models/releases/tag/stems-v1).
+Splits a song into vocals, drums, bass and other. The apps fetch
+[`stems/v1/savant-stems-4.onnx`](stems/v1/savant-stems-4.onnx) from
+`https://raw.githubusercontent.com/anatocismusglobal/savant-models/main/stems/v1/savant-stems-4.onnx`.
+Never replace a published file: put a new version in a new folder (`stems/v2/...`), because apps
+already out there check the old file's checksum.
 
 | | |
 | --- | --- |
-| Size | 157,258,825 bytes |
-| SHA-256 | `9325b91c1f01d7206a8cd0b9069dc90b073c583b10d7850de96795188d52c1fa` |
-| Source | Spleeter `4stems` pretrained model by Deezer Research, converted to ONNX by `tools/stems/export_spleeter_onnx.py` in the SAVANT source |
+| Size | 78,662,679 bytes |
+| SHA-256 | `3c81ecc707d7367e6fa39c807bded2acd8d16e87632a8bba57ca6efc7e5c12ab` |
+| Source | Spleeter `4stems` pretrained model by Deezer Research, converted to ONNX by `tools/stems/export_spleeter_onnx.py --fp16` in the SAVANT source |
+| Precision | Weights stored as float16 (half the download), computed in float32. Stems match the float32 model to 49 dB or better. |
 | Licence | MIT (see [LICENSE](LICENSE)) |
 
 Spleeter: Romain Hennequin, Anis Khlif, Felix Voituret and Manuel Moussallam, "Spleeter: a fast and
