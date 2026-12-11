@@ -28,3 +28,40 @@ efficient music source separation tool with pre-trained models", Journal of Open
 Splitting a song doesn't change who owns it. Studying and practising with stems is fine. Releasing
 music that uses part of someone else's recording needs permission (a sample clearance) from the
 owners of the recording and the song.
+
+## Self-tape reader voice: `reader/v1/`
+
+A natural-sounding reader for SAVANT PRO's Self-tape studio. It runs fully on the user's computer (in the browser,
+no cloud voice, nothing sent anywhere). The Academy fetches these files from
+`https://raw.githubusercontent.com/anatocismusglobal/savant-models/main/reader/v1/...` the first time someone
+turns the natural voice on, checks each against the SHA-256 below, and keeps them on that computer.
+
+| File | What it is | Size | SHA-256 |
+| --- | --- | --- | --- |
+| `kokoro-82m-v1.0-int8.onnx` | The voice model (Kokoro 82M v1.0, 8-bit weights) | 92,361,271 | `6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb` |
+| `ort-wasm-simd-threaded-1.22.0.wasm` | ONNX Runtime Web 1.22.0 engine that runs the model in the browser | 11,210,254 | `71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4` |
+| `en-us.txt` | US English pronouncing dictionary (CMUdict, converted by HeadTTS) | 2,792,055 | `5edf7f0e8e8c49fdf5fa1d27481980d9a83edf2c9a89de5898a1a88eb215cd2e` |
+| `vocab.json` | Kokoro phoneme ids | 1,144 | `70abefbe8a1c8865e43e0a43bbdc25b91a33e4aa053479d443ccf23e20a59e5d` |
+| `voices/af_bella.bin` | Voice style (af_bella) | 522,240 | `f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b` |
+| `voices/af_heart.bin` | Voice style (af_heart) | 522,240 | `d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b` |
+| `voices/af_nicole.bin` | Voice style (af_nicole) | 522,240 | `cd2191ab31b914ed7b318416b0e4440fdf392ddad9106a060819aa600a64f59a` |
+| `voices/af_sarah.bin` | Voice style (af_sarah) | 522,240 | `4409fbc125afabacc615d94db5398d847006a737b0247d6892b7a9a0007a2f0a` |
+| `voices/am_echo.bin` | Voice style (am_echo) | 522,240 | `3968b92c3c4cd1c4416dbded36c13eaa388a90d5788d02a13e4d781f5f8cf3c3` |
+| `voices/am_fenrir.bin` | Voice style (am_fenrir) | 522,240 | `c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43` |
+| `voices/am_michael.bin` | Voice style (am_michael) | 522,240 | `1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1` |
+| `voices/am_puck.bin` | Voice style (am_puck) | 522,240 | `fcf73c989033e9233e0b98713eca600c8c74dcc1614b37009d5450ff4a2274a0` |
+| `voices/bf_emma.bin` | Voice style (bf_emma) | 522,240 | `669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73` |
+| `voices/bf_isabella.bin` | Voice style (bf_isabella) | 522,240 | `3754352c4aaa46d17f27654ab7518d65b62ad6163a0f55a5f4330c2da2c4e94f` |
+| `voices/bm_george.bin` | Voice style (bm_george) | 522,240 | `c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc` |
+| `voices/bm_lewis.bin` | Voice style (bm_lewis) | 522,240 | `b8f671cef828c30e66fdf0b0756a76bba58f6bb3398cbbf27058642acbcedb97` |
+
+Sources and licences (no GPL parts):
+
+- **Kokoro-82M v1.0** by hexgrad, Apache License 2.0 ([LICENSE-Kokoro-Apache-2.0.txt](reader/v1/LICENSE-Kokoro-Apache-2.0.txt)).
+  The 8-bit ONNX file and voices are from the kokoro-onnx project (MIT) by thewh1teagle; voices were unpacked
+  from `voices-v1.0.bin` into raw little-endian float32 `[510, 1, 256]` files.
+- **ONNX Runtime Web 1.22.0**, MIT ([LICENSE-onnxruntime-MIT.txt](reader/v1/LICENSE-onnxruntime-MIT.txt)).
+- **en-us.txt** from HeadTTS by Mika Suominen, MIT ([LICENSE-HeadTTS-MIT.txt](reader/v1/LICENSE-HeadTTS-MIT.txt)),
+  built from the CMU Pronouncing Dictionary (BSD-style licence, kept in the file's header).
+
+Kokoro's voices are synthetic; they are not clones of real people. Never replace a published file: add `reader/v2/`.
