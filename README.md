@@ -65,3 +65,28 @@ Sources and licences (no GPL parts):
   built from the CMU Pronouncing Dictionary (BSD-style licence, kept in the file's header).
 
 Kokoro's voices are synthetic; they are not clones of real people. Never replace a published file: add `reader/v2/`.
+
+## Dialogue isolator: `isolate/v1/`
+
+Pulls the voice out of production audio (noise, music, other voices, the room's late echo) for SAVANT PRO's
+Post / ADR > Dialogue isolate. It runs in SAVANT PRO Reader on the user's computer; nothing is uploaded. The app
+fetches the three files below from
+`https://raw.githubusercontent.com/anatocismusglobal/savant-models/main/isolate/v1/...` the first time someone
+uses Dialogue isolate, checks each against its SHA-256, and keeps them on that computer.
+
+| File | What it is | Size | SHA-256 |
+| --- | --- | --- | --- |
+| `savant-isolate.onnx` | The network's graph (spectrum in, correction out) | 1,539,660 | `57678e8a639fcc510102379cddf03e677ac9628f84053f414a07bc93742b235e` |
+| `savant-isolate-1.data` | Weights, part 1 (float16) | 64,849,920 | `1277ab183b85b235dec008b54129d0dea9ee6c44accb8f0cec7192e3ce69e576` |
+| `savant-isolate-2.data` | Weights, part 2 (float16) | 62,812,160 | `4997a7850d32e5031ba4590b5f5e1f71f70758b2a7de05aae907d15e2f37cd49` |
+
+- **Source:** Inworld Voice Isolator v1, offline checkpoint (64M parameters, 48 kHz), by Inworld AI
+  (https://github.com/inworld-ai/voice-isolator, https://huggingface.co/inworld/voice-isolator, source commit
+  `c73b3fab`). Converted to ONNX by `tools/isolate/export_isolator_onnx.py` and packed by
+  `tools/isolate/pack_isolator_onnx.py` in the SAVANT source. The Mamba scan is a custom ONNX op
+  (`savant::SelectiveScan`) that SAVANT PRO Reader provides; STFT, iSTFT and the 8-second windows are done in the app.
+- **Precision:** weights stored as float16, computed in float32. Output matches the original PyTorch model to 83 dB.
+- **Licence:** Apache License 2.0, code and weights ([LICENSE-Inworld-Apache-2.0.txt](isolate/v1/LICENSE-Inworld-Apache-2.0.txt)).
+  Inworld's NOTICE, which names the training data, is kept with the files ([NOTICE-Inworld.txt](isolate/v1/NOTICE-Inworld.txt)).
+
+Never replace a published file: add `isolate/v2/`.
