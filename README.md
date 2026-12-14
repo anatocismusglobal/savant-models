@@ -65,3 +65,30 @@ Sources and licences (no GPL parts):
   built from the CMU Pronouncing Dictionary (BSD-style licence, kept in the file's header).
 
 Kokoro's voices are synthetic; they are not clones of real people. Never replace a published file: add `reader/v2/`.
+
+## Manuscript proofing (speech to text): `asr/v1/`
+
+Lets SAVANT PRO's Post > Proof tab hear an audiobook narration and compare it with the manuscript (misread,
+skipped, added and repeated words). It runs fully on the narrator's computer (ONNX Runtime Web, the same engine
+file as `reader/v1/`), nothing is sent anywhere. The Academy fetches these from
+`https://raw.githubusercontent.com/anatocismusglobal/savant-models/main/asr/v1/...` the first time someone proofs
+a read, checks each against the SHA-256 below, and keeps them on that computer.
+
+| File | What it is | Size | SHA-256 |
+| --- | --- | --- | --- |
+| `whisper-base-en-encoder-q8.onnx` | Whisper base.en audio encoder, 8-bit weights | 23,200,496 | `6842542cc7e7e6e467da7915a6287d5fdc3bf139b4e7aa0f3ed1c374132458cf` |
+| `whisper-base-en-decoder-q8.onnx` | Whisper base.en text decoder (with and without cache, plus cross-attention for word timings), 8-bit weights | 53,706,349 | `0e2d97a0a668521a5c794c193a5353d3103930961b87813891ce661cb9528ccc` |
+| `tokens.json` | The 50,257 text tokens (GPT-2 byte-level BPE strings, one per id) | 507,724 | `2d4e96560e324abcfaeaac6d24016c22f354ef9da213432b451e9a860b21d508` |
+| `demo/lantern-keeper-read.wav` | Demo narration with five planted mistakes (24 kHz mono) | 1,487,324 | `4f61c6848634749c6e587e937ce67ce8d7742aedfa4dfbbce823a71628048415` |
+| `demo/lantern-keeper-manuscript.txt` | The demo's manuscript | 464 | `0ab1f016b9caf3ae4914930133bfab2b96ec7fb39d910a813eb8103154ffbec6` |
+
+Sources and licences (no GPL parts):
+
+- **Whisper base.en** by OpenAI: code and model weights MIT ([LICENSE-Whisper-MIT.txt](asr/v1/LICENSE-Whisper-MIT.txt)).
+- ONNX export by Xenova for Transformers.js (`Xenova/whisper-base.en`, `encoder_model_quantized.onnx` and
+  `decoder_model_merged_quantized.onnx`), Apache License 2.0 ([LICENSE-transformers.js-export-Apache-2.0.txt](asr/v1/LICENSE-transformers.js-export-Apache-2.0.txt)).
+  SAVANT only removed outputs it doesn't use (the encoder's and decoder's self-attention maps); weights unchanged.
+- The demo narration was made with the Self-tape reader voice (Kokoro 82M, Apache-2.0, synthetic voice "am_michael");
+  the story is original to SAVANT.
+
+Never replace a published file: add `asr/v2/`.
