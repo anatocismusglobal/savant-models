@@ -117,3 +117,30 @@ Sources and licences (no GPL parts):
   the story is original to SAVANT.
 
 Never replace a published file: add `asr/v2/`.
+
+## Lyrics from songs (speech to text for singing): `lyrics/v1/`
+
+Lets SAVANT PRO's Study > Lyrics write down a song's words, timed to the music, on the user's own computer (nothing is
+uploaded). The model is too big for one GitHub file, so it's stored in six parts; the app fetches
+`https://raw.githubusercontent.com/anatocismusglobal/savant-models/main/lyrics/v1/ggml-large-v3-turbo-q5_0.bin.partN`
+(N = 1..6) the first time someone opens Lyrics, checks each part, joins them, and checks the whole file.
+
+| File | Size | SHA-256 |
+| --- | --- | --- |
+| `ggml-large-v3-turbo-q5_0.bin.part1` | 100,000,000 | `743b5f02d8cba759c03081ab806afa3374c86fbb1b296ca0fc48d9ce96f83eed` |
+| `ggml-large-v3-turbo-q5_0.bin.part2` | 100,000,000 | `2349d8067b7a2046a499c6af6ae6b97c859cb8bc4c9ee551c741a54578f1e13e` |
+| `ggml-large-v3-turbo-q5_0.bin.part3` | 100,000,000 | `b971bb4846b02882904fc9de6f0f920f5d85569652f54f95cdd0c4eab07e9c21` |
+| `ggml-large-v3-turbo-q5_0.bin.part4` | 100,000,000 | `eae64f7f814fa05ccfc5d6d4ccb7788d499ed917991c8b039df34d9d330e582f` |
+| `ggml-large-v3-turbo-q5_0.bin.part5` | 100,000,000 | `de5d058532050addecd62e8cf29c040f6d9ec919b25b9d7093d34fbcafd6ab26` |
+| `ggml-large-v3-turbo-q5_0.bin.part6` | 74,041,195 | `b230ed1899dc766b7627a2de21b8ee773265b6a80f1c45c1745228a0b4556d3a` |
+| Joined: `ggml-large-v3-turbo-q5_0.bin` | 574,041,195 | `394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2` |
+
+Sources and licences (no GPL parts):
+
+- **Whisper large-v3-turbo** by OpenAI: code and model weights MIT ([LICENSE-Whisper-MIT.txt](lyrics/v1/LICENSE-Whisper-MIT.txt)).
+- whisper.cpp's ggml conversion with 5-bit weights (`ggml-large-v3-turbo-q5_0.bin` from `huggingface.co/ggerganov/whisper.cpp`),
+  MIT ([LICENSE-whisper.cpp-MIT.txt](lyrics/v1/LICENSE-whisper.cpp-MIT.txt)). Unchanged; split with `split -b 100000000`.
+
+Lyrics written down from someone else's song are for the user's own practice; printing or releasing them needs the
+songwriter's permission (the app says so). Never replace a published file: add `lyrics/v2/`.
+
